@@ -3,9 +3,8 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { slideIn, textVariant } from "../utils/motion";
 
 const Contact = () => {
   const formRef = useRef();
@@ -31,15 +30,23 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
+    // Track form submission
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'form_submit', {
+        event_category: 'contact',
+        event_label: 'contact_form'
+      });
+    }
+
     emailjs
       .send(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
           from_name: form.name,
-          to_name: "JavaScript Mastery",
+          to_name: "Kusa Mchaina",
           from_email: form.email,
-          to_email: "sujata@jsmastery.pro",
+          to_email: "mchainajr@gmail.com",
           message: form.message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
@@ -48,6 +55,14 @@ const Contact = () => {
         () => {
           setLoading(false);
           alert("Thank you. I will get back to you as soon as possible.");
+
+          // Track successful submission
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'form_success', {
+              event_category: 'contact',
+              event_label: 'contact_form_success'
+            });
+          }
 
           setForm({
             name: "",
@@ -59,21 +74,68 @@ const Contact = () => {
           setLoading(false);
           console.error(error);
 
+          // Track form error
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'form_error', {
+              event_category: 'contact',
+              event_label: 'contact_form_error'
+            });
+          }
+
           alert("Ahh, something went wrong. Please try again.");
         }
       );
   };
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
+    <>
+      <motion.div variants={textVariant()}>
+        <p className={styles.sectionSubText}>Get in touch</p>
+        <h2 className={styles.sectionHeadText}>Contact.</h2>
+      </motion.div>
+
+      <div
+        className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
+      >
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
+        className='flex-[0.75] bg-gradient-to-br from-black-100 to-gray-900 p-8 rounded-2xl border border-[#00cea8]'
       >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
+        {/* Professional Links */}
+        <div className='mt-6 flex flex-wrap gap-4'>
+          <a
+            href='https://github.com/kmchaina'
+            target='_blank'
+            rel='noopener noreferrer'
+            onClick={() => {
+              if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                  event_category: 'social',
+                  event_label: 'github'
+                });
+              }
+            }}
+            className='flex items-center gap-2 bg-gradient-to-r from-[#333] to-[#000] px-4 py-2 rounded-lg hover:scale-105 transition-transform duration-200'
+          >
+            <span className='text-white font-medium'>GitHub</span>
+            <span className='text-white text-sm'>↗</span>
+          </a>
+          <a
+            href='mailto:mchainajr@gmail.com'
+            onClick={() => {
+              if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                  event_category: 'contact',
+                  event_label: 'email'
+                });
+              }
+            }}
+            className='flex items-center gap-2 bg-gradient-to-r from-[#00cea8] to-[#00a896] px-4 py-2 rounded-lg hover:scale-105 transition-transform duration-200'
+          >
+            <span className='text-white font-medium'>Email</span>
+            <span className='text-white text-sm'>✉</span>
+          </a>
+        </div>
 
         <form
           ref={formRef}
@@ -88,7 +150,7 @@ const Contact = () => {
               value={form.name}
               onChange={handleChange}
               placeholder="What's your good name?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              className='bg-gray-800 py-4 px-6 placeholder:text-gray-400 text-white rounded-lg outline-none border border-[#00cea8] focus:border-[#00cea8] focus:ring-2 focus:ring-[#00cea8]/20 font-medium'
             />
           </label>
           <label className='flex flex-col'>
@@ -99,7 +161,7 @@ const Contact = () => {
               value={form.email}
               onChange={handleChange}
               placeholder="What's your web address?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              className='bg-gray-800 py-4 px-6 placeholder:text-gray-400 text-white rounded-lg outline-none border border-[#00cea8] focus:border-[#00cea8] focus:ring-2 focus:ring-[#00cea8]/20 font-medium'
             />
           </label>
           <label className='flex flex-col'>
@@ -110,26 +172,21 @@ const Contact = () => {
               value={form.message}
               onChange={handleChange}
               placeholder='What you want to say?'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              className='bg-gray-800 py-4 px-6 placeholder:text-gray-400 text-white rounded-lg outline-none border border-[#00cea8] focus:border-[#00cea8] focus:ring-2 focus:ring-[#00cea8]/20 font-medium'
             />
           </label>
 
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
+            className='bg-gradient-to-r from-[#00cea8] to-[#00a896] py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-[#00cea8]/25 hover:shadow-[#00cea8]/40 transition-all duration-300'
           >
             {loading ? "Sending..." : "Send"}
           </button>
         </form>
       </motion.div>
 
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
+      </div>
+    </>
   );
 };
 

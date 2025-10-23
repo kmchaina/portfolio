@@ -47,11 +47,9 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm a skilled software developer with experience in TypeScript and
-        JavaScript, and expertise in frameworks like React, Node.js, and
-        Three.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to bring your ideas to life!
+        I'm a <span className="text-[#915EFF] font-semibold">Systems Analyst</span> and <span className="text-[#00cea8] font-semibold">AI Solutions Developer</span> who transforms complex business challenges into intelligent, scalable solutions. With deep expertise in artificial intelligence, machine learning, and modern web technologies, I architect and develop cutting-edge applications that drive innovation and deliver measurable results.
+        <br /><br />
+        My core expertise spans <span className="text-[#f5af19] font-medium">machine learning algorithms</span>, <span className="text-[#f5af19] font-medium">neural networks</span>, <span className="text-[#f5af19] font-medium">natural language processing</span>, and <span className="text-[#f5af19] font-medium">predictive analytics</span>, complemented by modern development frameworks like React, Node.js, and Three.js for creating immersive AI-powered interfaces. I'm passionate about bridging the gap between technical possibilities and real-world impact, crafting solutions that not only meet requirements but exceed expectations.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap gap-10'>

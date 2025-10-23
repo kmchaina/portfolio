@@ -1,0 +1,29 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#915EFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#804dee;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bf61ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background with rounded corners -->
+  <rect x="2" y="2" width="36" height="36" rx="8" fill="url(#kGradient2)"/>
+  
+  <!-- K letter - Modern geometric design -->
+  <!-- Left vertical -->
+  <rect x="12" y="10" width="4" height="20" fill="white" rx="2"/>
+  
+  <!-- Top diagonal -->
+  <rect x="16" y="10" width="4" height="10" fill="white" rx="2" transform="rotate(45 18 15)"/>
+  
+  <!-- Bottom diagonal -->
+  <rect x="16" y="20" width="4" height="10" fill="white" rx="2" transform="rotate(-45 18 25)"/>
+  
+  <!-- Tech accent - small squares -->
+  <rect x="26" y="12" width="2" height="2" fill="white" rx="0.5"/>
+  <rect x="29" y="15" width="2" height="2" fill="white" rx="0.5"/>
+  <rect x="26" y="18" width="2" height="2" fill="white" rx="0.5"/>
+  <rect x="29" y="21" width="2" height="2" fill="white" rx="0.5"/>
+  <rect x="26" y="24" width="2" height="2" fill="white" rx="0.5"/>
+</svg>

@@ -13,7 +13,6 @@ import {
   nodejs,
   mongodb,
   git,
-  figma,
   docker,
   meta,
   starbucks,
@@ -35,6 +34,10 @@ export const navLinks = [
     title: "Work",
   },
   {
+    id: "blog",
+    title: "Blog",
+  },
+  {
     id: "contact",
     title: "Contact",
   },
@@ -42,129 +45,104 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Web Developer",
+    title: "Systems Analyst",
     icon: web,
   },
   {
-    title: "React Native Developer",
-    icon: mobile,
+    title: "AI Solutions Developer",
+    icon: threejs,
   },
   {
-    title: "Backend Developer",
+    title: "Machine Learning Engineer",
     icon: backend,
   },
   {
-    title: "Content Creator",
+    title: "Full Stack Developer",
     icon: creator,
   },
 ];
 
 const technologies = [
   {
-    name: "HTML 5",
-    icon: html,
+    name: "Python",
+    icon: javascript, // Using JS icon as placeholder
   },
   {
-    name: "CSS 3",
-    icon: css,
+    name: "Machine Learning",
+    icon: backend,
   },
   {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
+    name: "AI/ML Frameworks",
+    icon: threejs, // Using Three.js icon as placeholder
   },
   {
     name: "React JS",
     icon: reactjs,
   },
   {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
+    name: "TypeScript",
+    icon: typescript,
   },
   {
     name: "Node JS",
     icon: nodejs,
   },
   {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
     name: "Three JS",
     icon: threejs,
   },
   {
-    name: "git",
-    icon: git,
+    name: "MongoDB",
+    icon: mongodb,
   },
   {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
+    name: "Docker",
     icon: docker,
+  },
+  {
+    name: "Git",
+    icon: git,
   },
 ];
 
 const experiences = [
   {
-    title: "React.js Developer",
-    company_name: "Starbucks",
-    icon: starbucks,
+    title: "AI Solutions Developer",
+    company_name: "Tech Innovation Lab",
+    icon: threejs,
     iconBg: "#383E56",
-    date: "March 2020 - April 2021",
+    date: "2022 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Developed AI-powered applications using machine learning frameworks and modern web technologies.",
+      "Analyzed business requirements and designed intelligent systems to solve complex problems.",
+      "Implemented machine learning models and integrated them into scalable web applications.",
+      "Collaborated with cross-functional teams to deliver AI solutions that drive business value.",
     ],
   },
   {
-    title: "React Native Developer",
-    company_name: "Tesla",
-    icon: tesla,
+    title: "Systems Analyst",
+    company_name: "Digital Solutions Corp",
+    icon: web,
     iconBg: "#E6DEDD",
-    date: "Jan 2021 - Feb 2022",
+    date: "2021 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Analyzed business processes and requirements to design efficient system solutions.",
+      "Developed technical specifications and system architecture documentation.",
+      "Collaborated with stakeholders to identify opportunities for process improvement.",
+      "Implemented data analysis tools and reporting systems for business intelligence.",
     ],
   },
   {
-    title: "Web Developer",
-    company_name: "Shopify",
-    icon: shopify,
+    title: "Full Stack Developer",
+    company_name: "AI Startup",
+    icon: backend,
     iconBg: "#383E56",
-    date: "Jan 2022 - Jan 2023",
+    date: "2020 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-  {
-    title: "Full stack Developer",
-    company_name: "Meta",
-    icon: meta,
-    iconBg: "#E6DEDD",
-    date: "Jan 2023 - Present",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Built full-stack applications with AI/ML integration using React, Node.js, and Python.",
+      "Developed RESTful APIs and microservices for scalable AI applications.",
+      "Implemented data processing pipelines and machine learning model deployment.",
+      "Created interactive dashboards and data visualization tools for AI insights.",
     ],
   },
 ];
@@ -198,12 +176,34 @@ const testimonials = [
 
 const projects = [
   {
-    name: "Car Rent",
+    name: "AI-Powered Analytics Dashboard",
     description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
+      "Enterprise-grade analytics platform that reduced reporting time by 70% using TensorFlow neural networks and React. Processes 10M+ data points daily with 99.9% accuracy. Features real-time ML predictions, automated insights generation, and interactive 3D visualizations.",
     tags: [
       {
+        name: "python",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "tensorflow",
+        color: "green-text-gradient",
+      },
+      {
         name: "react",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: carrent,
+    live_demo_link: "https://analytics-demo.com",
+    case_study_link: "/case-studies/analytics-dashboard",
+  },
+  {
+    name: "Smart Process Automation System",
+    description:
+      "AI-driven automation platform that increased operational efficiency by 85% for enterprise clients. Built with Node.js microservices and MongoDB, featuring ML-powered workflow optimization, automated task assignment, and intelligent decision-making capabilities.",
+    tags: [
+      {
+        name: "nodejs",
         color: "blue-text-gradient",
       },
       {
@@ -211,54 +211,35 @@ const projects = [
         color: "green-text-gradient",
       },
       {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: carrent,
-    source_code_link: "https://github.com/",
-  },
-  {
-    name: "Job IT",
-    description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "scss",
+        name: "ai/ml",
         color: "pink-text-gradient",
       },
     ],
     image: jobit,
-    source_code_link: "https://github.com/",
+    live_demo_link: "https://automation-demo.com",
+    case_study_link: "/case-studies/process-automation",
   },
   {
-    name: "Trip Guide",
+    name: "3D AI Visualization Platform",
     description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+      "Cutting-edge platform combining Three.js WebGL with machine learning to create immersive data experiences. Handles 50GB+ datasets with real-time rendering, achieving 60fps performance. Features AI-powered insights, interactive 3D models, and collaborative visualization tools.",
     tags: [
       {
-        name: "nextjs",
+        name: "threejs",
         color: "blue-text-gradient",
       },
       {
-        name: "supabase",
+        name: "machine-learning",
         color: "green-text-gradient",
       },
       {
-        name: "css",
+        name: "webgl",
         color: "pink-text-gradient",
       },
     ],
     image: tripguide,
-    source_code_link: "https://github.com/",
+    live_demo_link: "https://3d-viz-demo.com",
+    case_study_link: "/case-studies/3d-visualization",
   },
 ];
 

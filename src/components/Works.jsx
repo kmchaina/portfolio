@@ -3,7 +3,6 @@ import Tilt from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
@@ -14,7 +13,8 @@ const ProjectCard = ({
   description,
   tags,
   image,
-  source_code_link,
+  live_demo_link,
+  case_study_link,
 }) => {
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -24,39 +24,47 @@ const ProjectCard = ({
           scale: 1,
           speed: 450,
         }}
-        className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full'
+        className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300'
       >
-        <div className='relative w-full h-[230px]'>
+        <div className='relative w-full h-[230px] group'>
           <img
             src={image}
             alt='project_image'
-            className='w-full h-full object-cover rounded-2xl'
+            className='w-full h-full object-cover rounded-2xl transition-transform duration-300 group-hover:scale-105'
           />
 
-          <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className='black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer'
-            >
-              <img
-                src={github}
-                alt='source code'
-                className='w-1/2 h-1/2 object-contain'
-              />
+          <div className='absolute inset-0 flex justify-end items-end m-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
+            <div className='flex gap-2'>
+              {live_demo_link && (
+                <div
+                  onClick={() => window.open(live_demo_link, "_blank")}
+                  className='bg-gradient-to-r from-[#00cea8] to-[#00a896] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform duration-200'
+                >
+                  <span className='text-white text-xs font-bold'>↗</span>
+                </div>
+              )}
+              {case_study_link && (
+                <div
+                  onClick={() => window.open(case_study_link, "_blank")}
+                  className='bg-gradient-to-r from-[#915EFF] to-[#7c3aed] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform duration-200'
+                >
+                  <span className='text-white text-xs font-bold'>📊</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         <div className='mt-5'>
-          <h3 className='text-white font-bold text-[24px]'>{name}</h3>
-          <p className='mt-2 text-secondary text-[14px]'>{description}</p>
+          <h3 className='text-white font-bold text-[24px] hover:text-[#915EFF] transition-colors duration-200'>{name}</h3>
+          <p className='mt-2 text-secondary text-[14px] leading-relaxed'>{description}</p>
         </div>
 
         <div className='mt-4 flex flex-wrap gap-2'>
           {tags.map((tag) => (
             <p
               key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
+              className={`text-[14px] ${tag.color} px-2 py-1 rounded-full bg-black/20 hover:bg-black/40 transition-colors duration-200`}
             >
               #{tag.name}
             </p>
