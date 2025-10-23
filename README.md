@@ -163,12 +163,6 @@ VITE_APP_EMAILJS_PUBLIC_KEY=your_public_key
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
 <div align="center">
   <p>Made with ❤️ by <strong>Kusa Mchaina</strong></p>
   <p>AI Solutions Developer & Systems Analyst</p>
