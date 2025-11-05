@@ -330,6 +330,8 @@ This analysis is based on my professional experience as an AI Solutions Develope
           <img
             src={post.image || post.featuredImage}
             alt={post.title}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover"
             onError={(e) => {
               e.target.src = 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=400&fit=crop&q=80&auto=format';
@@ -343,9 +345,10 @@ This analysis is based on my professional experience as an AI Solutions Develope
           </div>
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 bg-black/70 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-black/90 transition-colors duration-200 text-xl font-bold"
+            aria-label="Close blog post viewer"
+            className="absolute top-6 right-6 bg-black/70 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-black/90 transition-colors duration-200 text-xl font-bold focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black/70"
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </div>
 

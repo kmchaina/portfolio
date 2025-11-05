@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.next
+.vscode
+.idea
+*.log
+*.lock
+package-lock.json
+public/desktop_pc
+public/planet
+

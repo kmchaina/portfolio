@@ -29,27 +29,38 @@ const ProjectCard = ({
         <div className='relative w-full h-[230px] group'>
           <img
             src={image}
-            alt='project_image'
+            alt={`${name} project screenshot`}
+            loading="lazy"
+            decoding="async"
             className='w-full h-full object-cover rounded-2xl transition-transform duration-300 group-hover:scale-105'
+            onError={(e) => {
+              e.target.src = 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=230&fit=crop&q=80&auto=format';
+            }}
           />
 
           <div className='absolute inset-0 flex justify-end items-end m-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
             <div className='flex gap-2'>
               {live_demo_link && (
-                <div
-                  onClick={() => window.open(live_demo_link, "_blank")}
-                  className='bg-gradient-to-r from-[#00cea8] to-[#00a896] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform duration-200'
+                <a
+                  href={live_demo_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View live demo of ${name}`}
+                  className='bg-gradient-to-r from-[#00cea8] to-[#00a896] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-[#00cea8] focus:ring-offset-2 focus:ring-offset-tertiary'
                 >
-                  <span className='text-white text-xs font-bold'>↗</span>
-                </div>
+                  <span className='text-white text-xs font-bold' aria-hidden="true">↗</span>
+                </a>
               )}
               {case_study_link && (
-                <div
-                  onClick={() => window.open(case_study_link, "_blank")}
-                  className='bg-gradient-to-r from-[#915EFF] to-[#7c3aed] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform duration-200'
+                <a
+                  href={case_study_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View case study for ${name}`}
+                  className='bg-gradient-to-r from-[#915EFF] to-[#7c3aed] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:scale-110 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-[#915EFF] focus:ring-offset-2 focus:ring-offset-tertiary'
                 >
-                  <span className='text-white text-xs font-bold'>📊</span>
-                </div>
+                  <span className='text-white text-xs font-bold' aria-hidden="true">📊</span>
+                </a>
               )}
             </div>
           </div>

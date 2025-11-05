@@ -9,14 +9,28 @@ import BlogPostViewer from "./BlogPostViewer";
 const BlogCard = ({ index, title, excerpt, date, readTime, category, image, link, tags, onReadMore }) => (
   <motion.div
     variants={fadeIn("up", "spring", index * 0.2, 0.75)}
-    className='bg-tertiary p-6 rounded-2xl hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 group cursor-pointer'
+    className='bg-tertiary p-6 rounded-2xl hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#915EFF] focus:ring-offset-2 focus:ring-offset-tertiary rounded-2xl'
     onClick={() => onReadMore(index)}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onReadMore(index);
+      }
+    }}
+    tabIndex={0}
+    role="button"
+    aria-label={`Read more about ${title}`}
   >
     <div className='relative w-full h-[200px] mb-4 overflow-hidden rounded-xl'>
       <img
         src={image}
         alt={title}
+        loading="lazy"
+        decoding="async"
         className='w-full h-full object-cover transition-transform duration-300 group-hover:scale-105'
+        onError={(e) => {
+          e.target.src = 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=500&h=300&fit=crop&q=80&auto=format';
+        }}
       />
       <div className='absolute top-4 left-4'>
         <span className='bg-gradient-to-r from-[#915EFF] to-[#7c3aed] text-white px-3 py-1 rounded-full text-sm font-medium'>
@@ -370,10 +384,11 @@ This analysis is based on my professional experience as an AI Solutions Develope
       <div className='mt-12 text-center'>
         <a
           href='mailto:mchainajr@gmail.com'
-          className='inline-flex items-center gap-2 bg-gradient-to-r from-[#915EFF] to-[#7c3aed] px-8 py-3 rounded-xl text-white font-bold hover:scale-105 transition-transform duration-200'
+          aria-label="Send email to Kusa Mchaina"
+          className='inline-flex items-center gap-2 bg-gradient-to-r from-[#915EFF] to-[#7c3aed] px-8 py-3 rounded-xl text-white font-bold hover:scale-105 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-[#915EFF] focus:ring-offset-2 focus:ring-offset-primary rounded-xl'
         >
           Get In Touch
-          <span className='text-lg'>→</span>
+          <span className='text-lg' aria-hidden="true">→</span>
         </a>
       </div>
 
